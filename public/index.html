@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JOYBOY AI - The AI of the New Era</title>
+
+<style>
+:root {
+    --bg: #090a13;
+    --sidebar: #10111e;
+    --panel: #191b2c;
+    --border: #302d48;
+    --text: #f5f3ff;
+    --muted: #9995b0;
+    --purple: #8055ef;
+    --red: #ed435b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+    padding: 22px 16px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.brand-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--red);
+    box-shadow: 0 0 17px #ed435b66;
+    flex-shrink: 0;
+}
+
+.brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand h2 span {
+    color: var(--red);
+}
+
+.tagline {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.new-chat {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(120deg, #8156ef, #6036c7);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.new-chat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #8055ef55;
+}
+
+.section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 30px 8px 14px;
+}
+
+.recent {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.recent-item {
+    padding: 12px;
+    font-size: 13px;
+    color: #d0cce0;
+    border-radius: 9px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-item:hover,
+.recent-item.active {
+    background: #242039;
+}
+
+.sidebar-footer {
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 75px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #11121e;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.topbar-icon {
+    font-size: 27px;
+}
+
+.topbar h3 {
+    font-size: 17px;
+}
+
+.status {
+    color: #4bd69b;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.topbar-right {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-button {
+    width: 39px;
+    height: 39px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: white;
+    background: var(--panel);
+    cursor: pointer;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 35px 22px;
+    scroll-behavior: smooth;
+}
+
+.chat-content {
+    max-width: 900px;
+    width: 100%;
+    margin: auto;
+}
+
+/* WELCOME */
+
+.welcome {
+    text-align: center;
+    padding-top: 55px;
+}
+
+.welcome-symbol {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #483078, #8055ef);
+    font-size: 37px;
+    box-shadow: 0 0 35px #8055ef44;
+}
+
+.welcome h1 {
+    font-size: clamp(29px, 4vw, 43px);
+    letter-spacing: -1px;
+    margin: 25px 0 12px;
+}
+
+.welcome h1 span {
+    background: linear-gradient(90deg, #a78bfa, #f05267);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.welcome p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.suggestions {
+    max-width: 680px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.suggestion {
+    padding: 19px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: left;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.suggestion:hover {
+    border-color: var(--purple);
+    transform: translateY(-3px);
+    background: #222039;
+}
+
+.suggestion strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.suggestion small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MESSAGES */
+
+.message-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    animation: appear 0.25s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #34234f;
+    font-size: 19px;
+}
+
+.message-wrapper {
+    max-width: 82%;
+    min-width: 0;
+}
+
+.message {
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #1d2031;
+    border: 1px solid #302d48;
+    line-height: 1.8;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.user-row {
+    justify-content: flex-end;
+}
+
+.user-row .message {
+    background: linear-gradient(130deg, #7950db, #5940ae);
+    border: none;
+}
+
+.user-row .message-avatar {
+    order: 2;
+    background: #6542b7;
+}
+
+.message-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.message-actions button {
+    padding: 5px 10px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.message-actions button:hover {
+    color: white;
+    border-color: var(--purple);
+}
+
+/* INPUT */
+
+.composer-wrap {
+    padding: 12px 22px 10px;
+    background: var(--bg);
+}
+
+.composer {
+    max-width: 900px;
+    margin: auto;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #191b2a;
+    border: 1px solid #40365d;
+    border-radius: 16px;
+    transition: 0.2s;
+}
+
+.composer:focus-within {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #8055ef22;
+}
+
+.composer input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    outline: none;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+}
+
+.composer input::placeholder {
+    color: #77748e;
+}
+
+.send-button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: var(--purple);
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.send-button:hover {
+    background: #a084ff;
+}
+
+.send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 11px;
+    color: #77748e;
+    padding-top: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .chat-area {
+        padding: 20px 12px;
+    }
+
+    .welcome {
+        padding-top: 35px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+    }
+
+    .message-wrapper {
+        max-width: 90%;
+    }
+
+    .composer-wrap {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <img src="/luffy.png" alt="Luffy logo">
+            </div>
+
+            <div>
+                <h2>JOYBOY <span>AI</span></h2>
+                <div class="tagline">The AI of the New Era ☠️</div>
+            </div>
+
+        </div>
+
+        <button class="new-chat" id="newChat">
+            ＋ &nbsp; New Chat
+        </button>
+
+        <div class="section-label">
+            RECENT CHATS
+        </div>
+
+        <div class="recent" id="recent"></div>
+
+        <div class="sidebar-footer">
+            ☠️ The Pirate King's AI<br>
+            ✦ Powered by OpenAI<br>
+            JOYBOY AI v1.0
+        </div>
+
+    </aside>
+
+    <!-- MAIN CHAT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <div class="topbar-icon">☠️</div>
+
+                <div>
+                    <h3>JOYBOY AI</h3>
+                    <div class="status">● Online and ready</div>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button class="icon-button" id="clearChat" title="New chat">
+                    ↻
+                </button>
+            </div>
+
+        </header>
+
+        <!-- CHAT MESSAGES -->
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="chat-content" id="chatContent">
+
+                <div class="welcome" id="welcome">
+
+                    <div class="welcome-symbol">☠️</div>
+
+                    <h1>
+                        How can I <span>help you today?</span>
+                    </h1>
+
+                    <p>
+                        Your ideas, questions and creativity start here.<br>
+                        Set sail on a new adventure!
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button class="suggestion"
+                            data-prompt="Explain artificial intelligence in simple words">
+
+                            <strong>💡 Learn something</strong>
+                            <small>Explain artificial intelligence</small>
+
+                        </button>
+
+                        <button class="suggestion"
+                            data-prompt="Write a Java program to add two numbers">
+
+                            <strong>⌘ Write some code</strong>
+                            <small>Generate a Java program</small>
+
+                        </button>
+
+                        <button class="suggestion"
+                            data-prompt="Give me five creative project ideas for college">
+
+                            <strong>🚀 Get creative</strong>
+                            <small>Find interesting project ideas</small>
+
+                        </button>
+
+                        <button class="suggestion"
+                            data-prompt="Create a study timetable for my exams">
+
+                            <strong>🎓 Study smarter</strong>
+                            <small>Build an exam timetable</small>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MESSAGE INPUT -->
+
+        <div class="composer-wrap">
+
+            <form class="composer" id="chatForm">
+
+                <input
+                    id="messageInput"
+                    type="text"
+                    placeholder="Message JOYBOY AI..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button
+                    class="send-button"
+                    id="sendButton"
+                    type="submit"
+                >
+                    ➤
+                </button>
+
+            </form>
+
+            <div class="disclaimer">
+                JOYBOY AI can make mistakes. Verify important information.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const chatContent = document.getElementById("chatContent");
+const chatArea = document.getElementById("chatArea");
+const input = document.getElementById("messageInput");
+const form = document.getElementById("chatForm");
+const sendButton = document.getElementById("sendButton");
+const recent = document.getElementById("recent");
+
+let history = [];
+let conversations = [];
+let currentConversationId = Date.now();
+
+function scrollBottom() {
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function removeWelcome() {
+    document.getElementById("welcome")?.remove();
+}
+
+function addMessage(text, role) {
+
+    removeWelcome();
+
+    const row = document.createElement("div");
+
+    row.className = "message-row " +
+        (role === "user" ? "user-row" : "");
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = role === "user" ? "👤" : "☠️";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "message-wrapper";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message";
+    bubble.textContent = text;
+
+    wrapper.appendChild(bubble);
+
+    if (role === "assistant") {
+
+        const actions = document.createElement("div");
+        actions.className = "message-actions";
+
+        const copy = document.createElement("button");
+        copy.textContent = "Copy";
+
+        copy.onclick = async () => {
+            try {
+                await navigator.clipboard.writeText(text);
+                copy.textContent = "Copied!";
+                setTimeout(() => {
+                    copy.textContent = "Copy";
+                }, 1500);
+            } catch {
+                copy.textContent = "Copy unavailable";
+            }
+        };
+
+        actions.appendChild(copy);
+        wrapper.appendChild(actions);
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(wrapper);
+
+    chatContent.appendChild(row);
+
+    scrollBottom();
+
+    return bubble;
+}
+
+function showWelcome() {
+
+    chatContent.innerHTML = `
+        <div class="welcome" id="welcome">
+
+            <div class="welcome-symbol">☠️</div>
+
+            <h1>How can I <span>help you today?</span></h1>
+
+            <p>
+                Your ideas, questions and creativity start here.<br>
+                Set sail on a new adventure!
+            </p>
+
+            <div class="suggestions">
+
+                <button class="suggestion"
+                    data-prompt="Explain artificial intelligence in simple words">
+                    <strong>💡 Learn something</strong>
+                    <small>Explain artificial intelligence</small>
+                </button>
+
+                <button class="suggestion"
+                    data-prompt="Write a Java program to add two numbers">
+                    <strong>⌘ Write some code</strong>
+                    <small>Generate a Java program</small>
+                </button>
+
+                <button class="suggestion"
+                    data-prompt="Give me five creative project ideas for college">
+                    <strong>🚀 Get creative</strong>
+                    <small>Find interesting project ideas</small>
+                </button>
+
+                <button class="suggestion"
+                    data-prompt="Create a study timetable for my exams">
+                    <strong>🎓 Study smarter</strong>
+                    <small>Build an exam timetable</small>
+                </button>
+
+            </div>
+
+        </div>
+    `;
+}
+
+function saveConversation() {
+
+    if (history.length === 0) return;
+
+    const existing = conversations.findIndex(
+        item => item.id === currentConversationId
+    );
+
+    const conversation = {
+        id: currentConversationId,
+        title: history[0].content.slice(0, 35),
+        messages: [...history]
+    };
+
+    if (existing >= 0) {
+        conversations[existing] = conversation;
+    } else {
+        conversations.push(conversation);
+    }
+
+    localStorage.setItem(
+        "joyboy_conversations",
+        JSON.stringify(conversations)
+    );
+
+    updateRecent();
+}
+
+function updateRecent() {
+
+    recent.innerHTML = "";
+
+    if (conversations.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "recent-item";
+        empty.textContent = "No conversations yet";
+        recent.appendChild(empty);
+        return;
+    }
+
+    conversations.slice().reverse().forEach(conversation => {
+
+        const item = document.createElement("div");
+
+        item.className = "recent-item" +
+            (conversation.id === currentConversationId ? " active" : "");
+
+        item.textContent = conversation.title;
+
+        item.onclick = () => {
+
+            history = [...conversation.messages];
+            currentConversationId = conversation.id;
+
+            renderHistory();
+            updateRecent();
+
+        };
+
+        recent.appendChild(item);
+
+    });
+}
+
+function renderHistory() {
+
+    chatContent.innerHTML = "";
+
+    history.forEach(message => {
+        addMessage(message.content, message.role);
+    });
+
+    if (history.length === 0) {
+        showWelcome();
+    }
+}
+
+function startNewChat() {
+
+    saveConversation();
+
+    history = [];
+    currentConversationId = Date.now();
+
+    showWelcome();
+    updateRecent();
+    input.focus();
+}
+
+function loadConversations() {
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem("joyboy_conversations") || "[]"
+        );
+
+        conversations = Array.isArray(saved) ? saved : [];
+
+    } catch {
+        conversations = [];
+    }
+
+    updateRecent();
+}
+
+form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const question = input.value.trim();
+
+    if (!question || sendButton.disabled) return;
+
+    addMessage(question, "user");
+
+    history.push({
+        role: "user",
+        content: question
+    });
+
+    input.value = "";
+    sendButton.disabled = true;
+
+    const loading = addMessage("☠️ Thinking...", "assistant");
+
+    try {
+
+        const response = await fetch("/api/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                messages: history
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "AI request failed"
+            );
+        }
+
+        if (typeof data.reply !== "string") {
+            throw new Error("Invalid response from server");
+        }
+
+        loading.textContent = data.reply;
+
+        history.push({
+            role: "assistant",
+            content: data.reply
+        });
+
+        saveConversation();
+
+    } catch (error) {
+
+        loading.textContent =
+            "Sorry! Something went wrong: " + error.message;
+
+        history.pop();
+
+    } finally {
+
+        sendButton.disabled = false;
+        input.focus();
+        scrollBottom();
+
+    }
+
+});
+
+document.getElementById("newChat").onclick = startNewChat;
+
+document.getElementById("clearChat").onclick = startNewChat;
+
+document.addEventListener("click", event => {
+
+    const suggestion = event.target.closest("[data-prompt]");
+
+    if (suggestion) {
+
+        input.value = suggestion.dataset.prompt;
+
+        form.requestSubmit();
+
+    }
+
+});
+
+loadConversations();
+
+</script>
+
+</body>
+</html>
